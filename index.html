@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MetroLab | Metrology & Measurement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg-dark: #0a0e1a;
+      --bg-panel: #0f1628;
+      --bg-card: #141d35;
+      --bg-hover: #1a2540;
+      --accent-blue: #00aaff;
+      --accent-cyan: #00e5ff;
+      --accent-orange: #ff6b2b;
+      --accent-green: #00e676;
+      --accent-yellow: #ffd740;
+      --text-primary: #e8eaf6;
+      --text-secondary: #8892b0;
+      --text-muted: #4a5568;
+      --border: #1e2d4a;
+      --border-bright: #2a3f6a;
+      --glow-blue: 0 0 20px rgba(0,170,255,0.3);
+      --glow-orange: 0 0 20px rgba(255,107,43,0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 56px;
+      background: rgba(10,14,26,0.95);
+      border-bottom: 1px solid var(--border-bright);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-left {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 16px;
+      color: #000;
+      box-shadow: var(--glow-blue);
+    }
+
+    .logo-text {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px; font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-sub {
+      font-size: 10px; color: var(--text-muted);
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-left: 4px; margin-top: 2px;
+    }
+
+    .topbar-right {
+      display: flex; align-items: center; gap: 16px;
+    }
+
+    .progress-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px; color: var(--accent-cyan);
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .level-badge {
+      background: linear-gradient(135deg, var(--accent-orange), #ff4500);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 1px;
+      color: white;
+    }
+
+    /* ─── LAYOUT ─── */
+    .layout {
+      display: flex;
+      padding-top: 56px;
+      min-height: 100vh;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      width: 260px;
+      min-height: calc(100vh - 56px);
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      position: fixed; left: 0; top: 56px;
+      overflow-y: auto;
+      padding-bottom: 40px;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 4px; }
+
+    .sidebar-section {
+      padding: 20px 16px 8px;
+    }
+
+    .sidebar-section-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-left: 8px;
+    }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 2px;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-bright);
+    }
+
+    .nav-item.active {
+      background: rgba(0,170,255,0.1);
+      border-color: rgba(0,170,255,0.3);
+      box-shadow: inset 3px 0 0 var(--accent-blue);
+    }
+
+    .nav-icon {
+      width: 28px; height: 28px;
+      background: var(--bg-card);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-icon {
+      background: rgba(0,170,255,0.15);
+    }
+
+    .nav-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--accent-cyan);
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 1px 7px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .nav-item.active .nav-badge {
+      background: rgba(0,170,255,0.2);
+      color: var(--accent-blue);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 16px;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main {
+      margin-left: 260px;
+      flex: 1;
+      padding: 28px;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* ─── PAGE SECTIONS ─── */
+    .page { display: none; animation: fadeIn 0.3s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-breadcrumb {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .page-breadcrumb span { color: var(--accent-blue); }
+
+    .page-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .page-title span {
+      color: var(--accent-cyan);
+    }
+
+    .page-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* ─── STAT CARDS ─── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover { border-color: var(--border-bright); }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    .stat-card.blue::before { background: linear-gradient(90deg, var(--accent-blue), transparent); }
+    .stat-card.cyan::before { background: linear-gradient(90deg, var(--accent-cyan), transparent); }
+    .stat-card.orange::before { background: linear-gradient(90deg, var(--accent-orange), transparent); }
+    .stat-card.green::before { background: linear-gradient(90deg, var(--accent-green), transparent); }
+
+    .stat-value {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .stat-icon {
+      position: absolute;
+      right: 16px; top: 16px;
+      font-size: 22px;
+      opacity: 0.4;
+    }
+
+    /* ─── CHAPTER GRID ─── */
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: var(--glow-blue);
+      transform: translateY(-2px);
+    }
+
+    .chapter-card.locked {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .chapter-card.locked:hover {
+      transform: none;
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .chapter-card.completed {
+      border-color: rgba(0,230,118,0.3);
+    }
+
+    .chapter-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .chapter-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .chapter-topics {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .chapter-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .chapter-tags {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .tag-theory { background: rgba(0,170,255,0.15); color: var(--accent-blue); }
+    .tag-formula { background: rgba(255,215,64,0.15); color: var(--accent-yellow); }
+    .tag-lab { background: rgba(0,230,118,0.15); color: var(--accent-green); }
+    .tag-mcq { background: rgba(255,107,43,0.15); color: var(--accent-orange); }
+
+    .chapter-status {
+      font-size: 16px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 12px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      border-radius: 2px;
+      transition: width 1s ease;
+    }
+
+    /* ─── THEORY PAGE ─── */
+    .theory-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 20px;
+    }
+
+    .theory-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .theory-sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .theory-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .theory-meta {
+      display: flex; gap: 12px; margin-bottom: 24px;
+    }
+
+    .theory-meta-item {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .theory-body h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theory-body p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .theory-body ul {
+      padding-left: 0;
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .theory-body ul li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 6px 0 6px 20px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .theory-body ul li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--accent-blue);
+    }
+
+    .definition-box {
+      background: rgba(0,170,255,0.05);
+      border: 1px solid rgba(0,170,255,0.2);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+
+    .definition-box .def-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .definition-box p {
+      font-size: 14px;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* TABLE */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+
+    .data-table th {
+      background: rgba(0,170,255,0.1);
+      color: var(--accent-cyan);
+      padding: 10px 14px;
+      text-align: left;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid var(--border-bright);
+    }
+
+    .data-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .data-table tr:hover td {
+      background: var(--bg-hover);
+    }
+
+    /* FORMULA BOX */
+    .formula-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 12px 0;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .formula-label {
+      font-size: 10px;
+      color: var(--accent-yellow);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .formula-text {
+      font-size: 15px;
+      color: var(--accent-yellow);
+    }
+
+    .formula-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-family: 'Exo 2', sans-serif;
+    }
+
+    /* SIDEBAR MINI CARDS */
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .mini-card-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .resource-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .resource-item:last-child { border-bottom: none; }
+
+    .resource-item:hover .resource-name { color: var(--accent-cyan); }
+
+    .resource-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .resource-name {
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    /* MCQ PAGE */
+    .quiz-container {
+      max-width: 720px;
+    }
+
+    .quiz-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .quiz-info { display: flex; gap: 24px; }
+
+    .quiz-info-item {
+      text-align: center;
+    }
+
+    .quiz-info-value {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 22px;
+      color: var(--accent-cyan);
+    }
+
+    .quiz-info-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .question-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .option:hover {
+      border-color: var(--accent-blue);
+      background: rgba(0,170,255,0.05);
+      color: var(--text-primary);
+    }
+
+    .option.selected {
+      border-color: var(--accent-blue);
+      background: rgba(0,170,255,0.1);
+      color: var(--accent-cyan);
+    }
+
+    .option.correct {
+      border-color: var(--accent-green);
+      background: rgba(0,230,118,0.1);
+      color: var(--accent-green);
+    }
+
+    .option.wrong {
+      border-color: var(--accent-orange);
+      background: rgba(255,107,43,0.1);
+      color: var(--accent-orange);
+    }
+
+    .option-letter {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #0088cc);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,170,255,0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 25px rgba(0,170,255,0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-bright);
+      color: var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-cyan);
+    }
+
+    /* FORMULA PAGE */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .formula-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .formula-card:hover {
+      border-color: var(--accent-yellow);
+    }
+
+    .formula-card-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .formula-eq {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 16px;
+      color: var(--accent-yellow);
+      padding: 10px 0;
+    }
+
+    .formula-vars {
+      margin-top: 10px;
+    }
+
+    .formula-var-item {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 3px 0;
+      display: flex; gap: 6px;
+    }
+
+    .formula-var-item span {
+      color: var(--accent-yellow);
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    /* NOTIFICATION DOT */
+    .dot-live {
+      width: 6px; height: 6px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    /* VIRTUAL LAB PAGE */
+    .lab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .lab-header {
+      background: rgba(0,230,118,0.05);
+      border-bottom: 1px solid rgba(0,230,118,0.2);
+      padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .lab-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .lab-body {
+      padding: 24px;
+    }
+
+    /* VERNIER SIMULATOR */
+    .vernier-sim {
+      background: var(--bg-panel);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .vernier-display {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 48px;
+      color: var(--accent-cyan);
+      margin: 20px 0;
+      text-shadow: 0 0 20px rgba(0,229,255,0.5);
+    }
+
+    .vernier-unit {
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    .slider-wrap {
+      margin: 20px 0;
+    }
+
+    .slider-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    input[type=range] {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 4px;
+      background: var(--border-bright);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,229,255,0.5);
+    }
+
+    .sim-result {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .sim-result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .sim-result-value {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 18px;
+      color: var(--accent-blue);
+    }
+
+    .sim-result-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .chapter-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .formula-grid { grid-template-columns: 1fr; }
+      .theory-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .main { margin-left: 0; }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo-icon">ML</div>
+    <div>
+      <div class="logo-text">METROLAB</div>
+      <div class="logo-sub">Engineering Platform</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="progress-pill"><span class="dot-live"></span> &nbsp;Ch.1 — In Progress</div>
+    <div class="level-badge">B.E. LEVEL</div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Navigation</div>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <div class="nav-icon">🏠</div>
+        <div class="nav-label">Dashboard</div>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Metrology & Measurement</div>
+
+      <div class="nav-item" onclick="showPage('theory')">
+        <div class="nav-icon">📖</div>
+        <div class="nav-label">Theory Notes</div>
+        <div class="nav-badge">12</div>
+      </div>
+
+      <div class="nav-item" onclick="showPage('formulas')">
+        <div class="nav-icon">📐</div>
+        <div class="nav-label">Formula Bank</div>
+        <div class="nav-badge">40+</div>
+      </div>
+
+      <div class="nav-item" onclick="showPage('lab')">
+        <div class="nav-icon">🧪</div>
+        <div class="nav-label">Virtual Lab</div>
+        <div class="nav-badge">Live</div>
+      </div>
+
+      <div class="nav-item" onclick="showPage('quiz')">
+        <div class="nav-icon">📝</div>
+        <div class="nav-label">MCQ & Quiz</div>
+        <div class="nav-badge">120</div>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Resources</div>
+      <div class="nav-item">
+        <div class="nav-icon">🎥</div>
+        <div class="nav-label">Video Library</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">📊</div>
+        <div class="nav-label">My Progress</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">📚</div>
+        <div class="nav-label">References</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ── DASHBOARD PAGE ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-breadcrumb">MetroLab <span>/ Dashboard</span></div>
+        <div class="page-title">Metrology & <span>Measurement</span></div>
+        <div class="page-desc">Complete B.E. level module — theory, formulas, virtual labs, and assessments. Based on R.K. Jain & Raghavendra references.</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card blue">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Total Chapters</div>
+          <div class="stat-icon">📖</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-value">40+</div>
+          <div class="stat-label">Formulas</div>
+          <div class="stat-icon">📐</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-value">120</div>
+          <div class="stat-label">MCQ Questions</div>
+          <div class="stat-icon">📝</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Virtual Labs</div>
+          <div class="stat-icon">🧪</div>
+        </div>
+      </div>
+
+      <div class="section-title">All Chapters</div>
+
+      <div class="chapter-grid">
+
+        <div class="chapter-card completed" onclick="showPage('theory')">
+          <div class="chapter-num">CHAPTER 01</div>
+          <div class="chapter-name">Introduction to Metrology</div>
+          <div class="chapter-topics">Definition · Types · Standards · Traceability · SI Units</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">✅</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+        </div>
+
+        <div class="chapter-card" onclick="showPage('theory')">
+          <div class="chapter-num">CHAPTER 02</div>
+          <div class="chapter-name">Limits, Fits & Tolerances</div>
+          <div class="chapter-topics">IS system · Hole/Shaft basis · IT grades · Allowance</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-lab">Lab</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:60%"></div></div>
+        </div>
+
+        <div class="chapter-card" onclick="showPage('lab')">
+          <div class="chapter-num">CHAPTER 03</div>
+          <div class="chapter-name">Linear Measurement</div>
+          <div class="chapter-topics">Vernier · Micrometer · Slip Gauges · Comparators</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-lab">Lab</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">🔬</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:30%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 04</div>
+          <div class="chapter-name">Angular Measurement</div>
+          <div class="chapter-topics">Bevel Protractor · Sine Bar · Angle Gauges · Spirit Level</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 05</div>
+          <div class="chapter-name">Form Measurement</div>
+          <div class="chapter-topics">Straightness · Flatness · Roundness · Cylindricity</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-lab">Lab</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 06</div>
+          <div class="chapter-name">Surface Finish Measurement</div>
+          <div class="chapter-topics">Ra · Rz · Profilometer · Surface Texture Symbols</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 07</div>
+          <div class="chapter-name">Screw Thread Measurement</div>
+          <div class="chapter-topics">Pitch · Flank Angle · Effective Diameter · 3-Wire Method</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 08</div>
+          <div class="chapter-name">Gear Measurement</div>
+          <div class="chapter-topics">Gear Tooth Vernier · Span Measurement · CMM</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 09</div>
+          <div class="chapter-name">Coordinate Measuring Machine</div>
+          <div class="chapter-topics">CMM Types · Probes · Working Principle · Programming</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-lab">Lab</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 10</div>
+          <div class="chapter-name">Optical Instruments</div>
+          <div class="chapter-topics">Autocollimator · Optical Projector · Tool Maker's Microscope</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 11</div>
+          <div class="chapter-name">Precision Gauging</div>
+          <div class="chapter-topics">Plug Gauge · Ring Gauge · Snap Gauge · Gauge Design (Taylor's)</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">CHAPTER 12</div>
+          <div class="chapter-name">Errors in Measurement</div>
+          <div class="chapter-topics">Types of Errors · Accuracy vs Precision · Calibration</div>
+          <div class="chapter-footer">
+            <div class="chapter-tags">
+              <span class="tag tag-theory">Theory</span>
+              <span class="tag tag-formula">Formula</span>
+              <span class="tag tag-mcq">MCQ</span>
+            </div>
+            <div class="chapter-status">📘</div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%"></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── THEORY PAGE ── -->
+    <div class="page" id="page-theory">
+      <div class="page-header">
+        <div class="page-breadcrumb">MetroLab <span>/ Theory Notes / Chapter 01</span></div>
+        <div class="page-title">Introduction to <span>Metrology</span></div>
+      </div>
+
+      <div class="theory-layout">
+        <div class="theory-content">
+          <div class="theory-title">Chapter 01 — Introduction to Metrology</div>
+          <div class="theory-meta">
+            <div class="theory-meta-item">📖 Reference: R.K. Jain, Ch.1</div>
+            <div class="theory-meta-item">⏱ Read time: ~20 min</div>
+            <div class="theory-meta-item">🎯 B.E. Level</div>
+          </div>
+
+          <div class="theory-body">
+
+            <div class="definition-box">
+              <div class="def-label">Definition</div>
+              <p>Metrology is the <strong>science of measurement</strong> — it ensures accuracy, consistency, and reliability in all dimensional and physical measurements used in engineering and manufacturing.</p>
+            </div>
+
+            <h3>1.1 Types of Metrology</h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>Type</th><th>Description</th><th>Application</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Scientific Metrology</td><td>Maintains and develops measurement standards</td><td>National labs (NPL, CSIR)</td></tr>
+                <tr><td>Industrial Metrology</td><td>Applied in manufacturing & quality control</td><td>Shop floor, QC department</td></tr>
+                <tr><td>Legal Metrology</td><td>Governs weights & measures by law</td><td>Trade, commerce, legal compliance</td></tr>
+              </tbody>
+            </table>
+
+            <h3>1.2 Standards of Measurement</h3>
+            <ul>
+              <li><strong>Primary Standard</strong> — International prototype, highest accuracy, maintained at BIPM (Paris)</li>
+              <li><strong>Secondary Standard</strong> — Calibrated against primary standard, kept at national labs</li>
+              <li><strong>Tertiary Standard</strong> — Used in calibration and testing laboratories</li>
+              <li><strong>Working Standard</strong> — Used daily on the shop floor for routine inspection</li>
+            </ul>
+
+            <h3>1.3 Traceability Chain</h3>
+            <p>Every measurement must be traceable back to a national or international standard through an unbroken chain of calibrations. This ensures global consistency.</p>
+
+            <div class="definition-box">
+              <div class="def-label">Traceability Chain</div>
+              <p>International Standard → National Standard → Transfer Standard → Working Standard → Measurement on Shop Floor</p>
+            </div>
+
+            <h3>1.4 Key Formulas</h3>
+
+            <div class="formula-box">
+              <div class="formula-label">Least Count — Vernier Caliper</div>
+              <div class="formula-text">LC = 1 MSD − 1 VSD</div>
+              <div class="formula-desc">MSD = Main Scale Division &nbsp;|&nbsp; VSD = Vernier Scale Division</div>
+            </div>
+
+            <div class="formula-box">
+              <div class="formula-label">Least Count — Micrometer</div>
+              <div class="formula-text">LC = Pitch / Number of divisions on thimble</div>
+              <div class="formula-desc">Standard micrometer: Pitch = 0.5mm, Divisions = 50 → LC = 0.01mm</div>
+            </div>
+
+            <h3>1.5 Worked Example</h3>
+            <p><strong>Problem:</strong> A Vernier caliper has 49 MSD = 50 VSD. Main scale division = 1 mm. Find the Least Count.</p>
+            <p><strong>Solution:</strong></p>
+            <ul>
+              <li>1 MSD = 1 mm</li>
+              <li>1 VSD = 49/50 = 0.98 mm</li>
+              <li>LC = 1 − 0.98 = <strong>0.02 mm</strong></li>
+            </ul>
+
+          </div>
+
+          <div style="margin-top:28px; display:flex; gap:12px;">
+            <button class="btn btn-primary" onclick="showPage('quiz')">📝 Take Chapter Quiz</button>
+            <button class="btn btn-outline" onclick="showPage('lab')">🧪 Open Virtual Lab</button>
+          </div>
+        </div>
+
+        <div class="theory-sidebar-panel">
+          <div class="mini-card">
+            <div class="mini-card-title">📚 Reference Books</div>
+            <div class="resource-item">
+              <div class="resource-dot" style="background:var(--accent-blue)"></div>
+              <div class="resource-name">Engineering Metrology — R.K. Jain</div>
+            </div>
+            <div class="resource-item">
+              <div class="resource-dot" style="background:var(--accent-cyan)"></div>
+              <div class="resource-name">Metrology & Measurements — Raghavendra</div>
+            </div>
+            <div class="resource-item">
+              <div class="resource-dot" style="background:var(--accent-green)"></div>
+              <div class="resource-name">Metrology & QC — Y.R. Joshi</div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-card-title">🔗 Chapter Links</div>
+            <div class="resource-item" onclick="showPage('formulas')">
+              <div class="resource-dot" style="background:var(--accent-yellow)"></div>
+              <div class="resource-name">Formula Bank →</div>
+            </div>
+            <div class="resource-item" onclick="showPage('lab')">
+              <div class="resource-dot" style="background:var(--accent-green)"></div>
+              <div class="resource-name">Virtual Lab →</div>
+            </div>
+            <div class="resource-item" onclick="showPage('quiz')">
+              <div class="resource-dot" style="background:var(--accent-orange)"></div>
+              <div class="resource-name">MCQ Quiz →</div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-card-title">📊 Chapter Progress</div>
+            <p style="font-family:'Share Tech Mono',monospace; font-size:32px; color:var(--accent-green); text-align:center; margin:10px 0;">100%</p>
+            <div class="progress-bar-wrap" style="height:6px;">
+              <div class="progress-bar-fill" style="width:100%; background:linear-gradient(90deg,var(--accent-green),#00c853);"></div>
+            </div>
+            <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:8px;">Chapter Completed ✅</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FORMULA PAGE ── -->
+    <div class="page" id="page-formulas">
+      <div class="page-header">
+        <div class="page-breadcrumb">MetroLab <span>/ Formula Bank</span></div>
+        <div class="page-title">Formula <span>Bank</span></div>
+        <div class="page-desc">All key formulas for Metrology & Measurement — quick reference for exams and interviews.</div>
+      </div>
+
+      <div class="formula-grid">
+
+        <div class="formula-card">
+          <div class="formula-card-title">📏 Vernier Caliper</div>
+          <div class="formula-eq">LC = 1 MSD − 1 VSD</div>
+          <div class="formula-vars">
+            <div class="formula-var-item"><span>LC</span> = Least Count (mm)</div>
+            <div class="formula-var-item"><span>MSD</span> = Main Scale Division</div>
+            <div class="formula-var-item"><span>VSD</span> = Vernier Scale Division</div>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-card-title">🔩 Micrometer</div>
+          <div class="formula-eq">LC = Pitch / n</div>
+          <div class="formula-vars">
+            <div class="formula-var-item"><span>LC</span> = Least Count</div>
+            <div class="formula-var-item"><span>n</span> = No. of divisions on thimble</div>
+            <div class="formula-var-item"><span>Standard</span> = 0.5/50 = 0.01 mm</div>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-card-title">📐 Sine Bar</div>
+          <div class="formula-eq">sin θ = H / L</div>
+          <div class="formula-vars">
+            <div class="formula-var-item"><span>θ</span> = Angle being measured</div>
+            <div class="formula-var-item"><span>H</span> = Height of slip gauge stack (mm)</div>
+            <div class="formula-var-item"><span>L</span> = Centre distance between rollers (mm)</div>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-card-title">🧵 3-Wire Method (Thread)</div>
+          <div class="formula-eq">E = M − 3d + (0.866 × P)</div>
+          <div class="formula-vars">
+            <div class="formula-var-item"><span>E</span> = Effective diameter</div>
+            <div class="formula-var-item"><span>M</span> = Micrometer reading over wires</div>
+            <div class="formula-var-item"><span>d</span> = Wire diameter, <span>P</span> = Pitch</div>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-card-title">🔵 Surface Roughness</div>
+          <div class="formula-eq">Ra = (1/L) ∫|y(x)| dx</div>
+          <div class="formula-vars">
+            <div class="formula-var-item"><span>Ra</span> = Arithmetic mean roughness</div>
+            <div class="formula-var-item"><span>L</span> = Sampling length</div>
+            <div class="formula-var-item"><span>y(x)</span> = Profile height at position x</div>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-card-title">⚙️ Tolerance (IS System)</div>
+          <div class="formula-eq">i = 0.45∛D + 0.001D</div>
+          <div class="formula-vars">
+            <div class="formula-var-item"><span>i</span> = Fundamental tolerance unit (μm)</div>
+            <div class="formula-var-item"><span>D</span> = Geometric mean of size range (mm)</div>
+            <div class="formula-var-item"><span>IT grade</span> = i × multiplier</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── VIRTUAL LAB PAGE ── -->
+    <div class="page" id="page-lab">
+      <div class="page-header">
+        <div class="page-breadcrumb">MetroLab <span>/ Virtual Lab</span></div>
+        <div class="page-title">Virtual <span>Lab</span></div>
+        <div class="page-desc">Interactive simulations for measurement instruments — practice reading instruments digitally.</div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div class="lab-title">🔬 Vernier Caliper Simulator</div>
+          <div class="level-badge">Chapter 03</div>
+        </div>
+        <div class="lab-body">
+          <div class="vernier-sim">
+            <p style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:2px;">Current Reading</p>
+            <div class="vernier-display" id="vernierReading">12.34 <span class="vernier-unit">mm</span></div>
+
+            <div class="slider-wrap">
+              <div class="slider-label">Main Scale (MSR) — drag to adjust</div>
+              <input type="range" id="msrSlider" min="0" max="150" value="12" oninput="updateVernier()">
+            </div>
+
+            <div class="slider-wrap">
+              <div class="slider-label">Vernier Scale (VSR) — coinciding division</div>
+              <input type="range" id="vsrSlider" min="0" max="49" value="17" oninput="updateVernier()">
+            </div>
+
+            <div class="sim-result">
+              <div class="sim-result-item">
+                <div class="sim-result-value" id="msrVal">12</div>
+                <div class="sim-result-label">MSR (mm)</div>
+              </div>
+              <div class="sim-result-item">
+                <div class="sim-result-value" id="vsrVal">17</div>
+                <div class="sim-result-label">VSR (div)</div>
+              </div>
+              <div class="sim-result-item">
+                <div class="sim-result-value" id="lcVal">0.02</div>
+                <div class="sim-result-label">LC (mm)</div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px; background:var(--bg-card); border-radius:8px; padding:14px; text-align:left;">
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">📐 Calculation:</p>
+              <p style="font-family:'Share Tech Mono',monospace; font-size:13px; color:var(--accent-cyan);" id="calcDisplay">
+                Total = MSR + (VSR × LC) = 12 + (17 × 0.02) = 12.34 mm
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── QUIZ PAGE ── -->
+    <div class="page" id="page-quiz">
+      <div class="page-header">
+        <div class="page-breadcrumb">MetroLab <span>/ MCQ Quiz</span></div>
+        <div class="page-title">Chapter Quiz — <span>Introduction</span></div>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <div class="quiz-info">
+            <div class="quiz-info-item">
+              <div class="quiz-info-value" id="qScore">0</div>
+              <div class="quiz-info-label">Score</div>
+            </div>
+            <div class="quiz-info-item">
+              <div class="quiz-info-value">5</div>
+              <div class="quiz-info-label">Questions</div>
+            </div>
+            <div class="quiz-info-item">
+              <div class="quiz-info-value" id="qAnswered">0</div>
+              <div class="quiz-info-label">Answered</div>
+            </div>
+          </div>
+          <button class="btn btn-outline" onclick="resetQuiz()">↺ Reset</button>
+        </div>
+
+        <div id="quizQuestions"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // ─── Navigation ───
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(name)) {
+        n.classList.add('active');
+      }
+    });
+  }
+
+  // ─── Vernier Simulator ───
+  function updateVernier() {
+    const msr = parseInt(document.getElementById('msrSlider').value);
+    const vsr = parseInt(document.getElementById('vsrSlider').value);
+    const lc = 0.02;
+    const total = (msr + vsr * lc).toFixed(2);
+    document.getElementById('vernierReading').innerHTML = total + ' <span class="vernier-unit">mm</span>';
+    document.getElementById('msrVal').textContent = msr;
+    document.getElementById('vsrVal').textContent = vsr;
+    document.getElementById('lcVal').textContent = lc;
+    document.getElementById('calcDisplay').textContent =
+      `Total = MSR + (VSR × LC) = ${msr} + (${vsr} × ${lc}) = ${total} mm`;
+  }
+
+  // ─── Quiz ───
+  const questions = [
+    {
+      q: "Metrology is best defined as the science of ___",
+      options: ["Material testing", "Measurement", "Motion study", "Metal cutting"],
+      ans: 1
+    },
+    {
+      q: "The standard reference temperature for precision measurement is:",
+      options: ["25°C", "0°C", "20°C", "30°C"],
+      ans: 2
+    },
+    {
+      q: "Which standard is used daily on the shop floor for routine inspection?",
+      options: ["Primary Standard", "Secondary Standard", "Tertiary Standard", "Working Standard"],
+      ans: 3
+    },
+    {
+      q: "For a Vernier caliper where 49 MSD = 50 VSD and 1 MSD = 1mm, the least count is:",
+      options: ["0.01 mm", "0.02 mm", "0.05 mm", "0.1 mm"],
+      ans: 1
+    },
+    {
+      q: "Traceability in metrology refers to:",
+      options: [
+        "Tracking instrument location",
+        "Linking measurement to national/international standard",
+        "Recording measurement history",
+        "Calibration frequency"
+      ],
+      ans: 1
+    }
+  ];
+
+  let answered = [];
+  let score = 0;
+
+  function buildQuiz() {
+    answered = new Array(questions.length).fill(null);
+    score = 0;
+    const container = document.getElementById('quizQuestions');
+    container.innerHTML = '';
+    questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = 'qcard-' + qi;
+      card.innerHTML = `
+        <div class="question-num">QUESTION ${String(qi+1).padStart(2,'0')} / ${questions.length}</div>
+        <div class="question-text">${q.q}</div>
+        <div class="options" id="opts-${qi}">
+          ${q.options.map((opt, oi) => `
+            <div class="option" id="opt-${qi}-${oi}" onclick="selectOption(${qi}, ${oi})">
+              <div class="option-letter">${String.fromCharCode(65+oi)}</div>
+              ${opt}
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    updateScoreDisplay();
+  }
+
+  function selectOption(qi, oi) {
+    if (answered[qi] !== null) return;
+    answered[qi] = oi;
+    const correct = questions[qi].ans;
+    document.querySelectorAll(`#opts-${qi} .option`).forEach((el, i) => {
+      if (i === correct) el.classList.add('correct');
+      else if (i === oi && oi !== correct) el.classList.add('wrong');
+      else el.style.opacity = '0.4';
+    });
+    if (oi === correct) score++;
+    updateScoreDisplay();
+  }
+
+  function updateScoreDisplay() {
+    document.getElementById('qScore').textContent = score;
+    document.getElementById('qAnswered').textContent = answered.filter(a => a !== null).length;
+  }
+
+  function resetQuiz() {
+    buildQuiz();
+  }
+
+  // Init
+  buildQuiz();
+</script>
+
+</body>
+</html>
